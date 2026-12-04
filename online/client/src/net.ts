@@ -1,0 +1,54 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { State } from '../../src/engine';
+
+export interface RoomInfo { code: string; you: number; started: boolean; seats: { name: string; bot: boolean; connected: boolean }[] }
+export interface Chat { from: string; text: string }
+const key = (code: string) => `fgk-token-${code}`;
+
+export function useGame() {
+  const ws = useRef<WebSocket | null>(null);
+  const want = useRef<{ code: string; name: string } | null>(null);
+  const [room, setRoom] = useState<RoomInfo | null>(null);
+  const [view, setView] = useState<State | null>(null);
+  const [error, setError] = useState('');
+  const [online, setOnline] = useState(false);
+  const [chat, setChat] = useState<Chat[]>([]);
+  const [windowSeconds, setWindowSeconds] = useState(30);
+
+  const raw = useCallback((msg: unknown) => { if (ws.current?.readyState === 1) ws.current.send(JSON.stringify(msg)); }, []);
+  useEffect(() => {
+    let stop = false, timer: ReturnType<typeof setTimeout>;
+    const connect = () => {
+      const sock = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+      ws.current = sock;
+      sock.onopen = () => {
+        setOnline(true);
+        const w = want.current;
+        if (w) sock.send(JSON.stringify({ t: 'join', code: w.code, name: w.name, token: localStorage.getItem(key(w.code)) }));
+      };
+      sock.onclose = () => { setOnline(false); if (!stop) timer = setTimeout(connect, 1500); };
+      sock.onmessage = (ev) => {
+        const m = JSON.parse(ev.data);
+        if (m.t === 'joined') { localStorage.setItem(key(m.code), m.token); want.current = { code: m.code, name: want.current?.name ?? '' }; history.replaceState(null, '', `?room=${m.code}`); }
+        else if (m.t === 'room') setRoom(m);
+        else if (m.t === 'state') { setView(m.view); setWindowSeconds(m.windowSeconds); }
+        else if (m.t === 'chat') setChat((c) => [...c.slice(-80), m]);
+        else if (m.t === 'error') { setError(m.msg); if (m.fatal) { want.current = null; setRoom(null); setView(null); history.replaceState(null, '', location.pathname); } }
+      };
+    };
+    connect();
+    // keeps a free-tier host awake while a tab is open
+    const ping = setInterval(() => { fetch('/health').catch(() => {}); }, 4 * 60 * 1000);
+    return () => { stop = true; clearTimeout(timer); clearInterval(ping); ws.current?.close(); };
+  }, []);
+  useEffect(() => { if (!error) return; const t = setTimeout(() => setError(''), 5000); return () => clearTimeout(t); }, [error]);
+
+  return {
+    room, view, error, online, chat, windowSeconds, raw,
+    create: (name: string) => { want.current = { code: '', name }; raw({ t: 'create', name }); },
+    join: (code: string, name: string) => { code = code.toUpperCase().trim(); want.current = { code, name }; raw({ t: 'join', code, name, token: localStorage.getItem(key(code)) }); },
+    act: (action: unknown) => raw({ t: 'act', action }),
+    answer: (prompt: number, data: object = {}) => raw({ t: 'act', action: { type: 'answer', prompt, ...data } }),
+  };
+}
+export type Game = ReturnType<typeof useGame>;

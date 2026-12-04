@@ -1,0 +1,13 @@
+# Render Blueprint: one free web service that serves both the game client and the game server.
+services:
+  - type: web
+    name: football-guild-kingdom
+    runtime: node
+    plan: free
+    rootDir: online
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
