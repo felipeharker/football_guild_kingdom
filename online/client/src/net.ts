@@ -1,9 +1,18 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { State } from '../../src/engine';
 
-export interface RoomInfo { code: string; you: number; started: boolean; seats: { name: string; bot: boolean; connected: boolean }[] }
+export interface RoomInfo { code: string; you: number; started: boolean; timer: boolean; seats: { name: string; bot: boolean; connected: boolean }[] }
 export interface Chat { from: string; text: string }
 const key = (code: string) => `fgk-token-${code}`;
+/** Rooms this browser holds a seat in. */
+export const myRooms = () => Object.keys(localStorage).filter((k) => k.startsWith('fgk-token-')).map((k) => k.slice(10));
+/** The link that carries a Manager's seat to another browser or device. */
+export const personalLink = (code: string) => `${location.origin}/?room=${code}&key=${localStorage.getItem(key(code)) ?? ''}`;
+// A personal link was opened: remember the seat, then drop the key from the address bar.
+{
+  const q = new URLSearchParams(location.search), code = (q.get('room') ?? '').toUpperCase(), k = q.get('key');
+  if (code && k) { localStorage.setItem(key(code), k); history.replaceState(null, '', `?room=${code}`); }
+}
 
 export function useGame() {
   const ws = useRef<WebSocket | null>(null);
@@ -33,7 +42,7 @@ export function useGame() {
         else if (m.t === 'room') setRoom(m);
         else if (m.t === 'state') { setView(m.view); setWindowSeconds(m.windowSeconds); }
         else if (m.t === 'chat') setChat((c) => [...c.slice(-80), m]);
-        else if (m.t === 'error') { setError(m.msg); if (m.fatal) { want.current = null; setRoom(null); setView(null); history.replaceState(null, '', location.pathname); } }
+        else if (m.t === 'error') { setError(m.msg); if (m.fatal) { if (want.current?.code && /No room/.test(m.msg)) localStorage.removeItem(key(want.current.code)); want.current = null; setRoom(null); setView(null); history.replaceState(null, '', location.pathname); } }
       };
     };
     connect();
@@ -47,6 +56,7 @@ export function useGame() {
     room, view, error, online, chat, windowSeconds, raw,
     create: (name: string) => { want.current = { code: '', name }; raw({ t: 'create', name }); },
     join: (code: string, name: string) => { code = code.toUpperCase().trim(); want.current = { code, name }; raw({ t: 'join', code, name, token: localStorage.getItem(key(code)) }); },
+    leave: () => { want.current = null; setRoom(null); setView(null); history.replaceState(null, '', location.pathname); ws.current?.close(); },
     act: (action: unknown) => raw({ t: 'act', action }),
     answer: (prompt: number, data: object = {}) => raw({ t: 'act', action: { type: 'answer', prompt, ...data } }),
   };

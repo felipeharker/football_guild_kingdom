@@ -4,7 +4,7 @@ import {
   bonusOptions, buildCost, canAfford, canBuildOn, canManage, computeScore, playerScore, squadCap, standings, transferWindow, windowCards,
   type Fielded, type Manager, type MatchdayState, type PC, type Prompt, type Res, type State,
 } from '../../src/engine';
-import { useGame, type Game } from './net';
+import { myRooms, personalLink, useGame, type Game } from './net';
 
 const COLORS = ['#b3261e', '#1f5fa8', '#2e7d32', '#8e24aa', '#e08a00', '#00838f'];
 const ICON: Record<Res, string> = { gold: '🪙', staff: '📜', grit: '💪', fans: '📣' };
@@ -43,8 +43,17 @@ function Home({ g, urlCode }: { g: Game; urlCode: string }) {
           <button disabled={!name.trim() || code.length !== 4 || !g.online} onClick={() => { save(); g.join(code, name); }}>Join</button>
         </div>
       </div>
+      {myRooms().length > 0 && <div className="panel" style={{ marginTop: 14 }}><b>Your games</b>
+        <div className="row">{myRooms().map((c) => <button key={c} className="ghost" disabled={!g.online} onClick={() => g.join(c, name)}>Room {c}</button>)}</div>
+        <p className="hint">Games are saved. Come back to them whenever you like.</p></div>}
     </div>
   );
+}
+
+function MyLink({ code }: { code: string }) {
+  const [copied, setCopied] = useState(false);
+  return <p className="hint">To carry on from another device, open your personal link there. Keep it to yourself, it is your seat.{' '}
+    <button className="small ghost" onClick={() => { navigator.clipboard?.writeText(personalLink(code)); setCopied(true); }}>{copied ? 'Copied' : 'Copy my personal link'}</button></p>;
 }
 
 function Lobby({ g }: { g: Game }) {
@@ -68,6 +77,9 @@ function Lobby({ g }: { g: Game }) {
             <button disabled={r.seats.length < 2} onClick={() => g.raw({ t: 'start' })}>Start the season</button>
           </div>
         ) : <p>Waiting for {r.seats[0].name} to start the season…</p>}
+        <label><input type="checkbox" disabled={!host} checked={r.timer} onChange={(e) => g.raw({ t: 'settings', timer: e.target.checked })} />
+          30-second timer on reactions. Leave it off for games played over several days: the game then waits for every decision.</label>
+        <MyLink code={r.code} />
         <p className="hint">2 to 6 Managers. The tabletop rules are written for 4 to 6; bots can fill empty seats.</p>
       </div>
     </div>
@@ -256,7 +268,7 @@ function PromptPanel({ g, s, p, setAsk }: { g: Game; s: State; p: Prompt; setAsk
       const cards = windowCards(s, s.you!, p.data.stage);
       const label: Record<string, string> = { card: 'A Matchday Card was drawn', pre: 'Before the dice are rolled', counter: 'After the bonuses', after: 'After the Matchday' };
       return (
-        <div className="prompt"><h3>{label[p.data.stage]}: play a Prestige Card? <Countdown id={p.id} seconds={g.windowSeconds} /></h3>
+        <div className="prompt"><h3>{label[p.data.stage]}: play a Prestige Card? {g.windowSeconds > 0 && <Countdown id={p.id} seconds={g.windowSeconds} />}</h3>
           <div className="cards">{cards.map((id) => <TextCard key={id} kind="prestige" name={PRESTIGE[id].name} sub={PRESTIGE[id].timing} text={PRESTIGE[id].text}>
             <button className="small" onClick={() => (PARAMS[id] ? setAsk({ id, title: PRESTIGE[id].name, text: PRESTIGE[id].text, send: (x) => ans({ play: id, ...x }) }) : ans({ play: id }))}>Play</button></TextCard>)}</div>
           <button onClick={() => ans({ pass: true })}>Pass</button></div>
@@ -320,6 +332,7 @@ function TradeModal({ g, s, close }: { g: Game; s: State; close: () => void }) {
 function Table({ g, s }: { g: Game; s: State }) {
   const you = s.you!, me = s.managers[you];
   const [ask, setAsk] = useState<Ask | null>(null), [trade, setTrade] = useState(false), [tileMenu, setTileMenu] = useState<number | null>(null), [open, setOpen] = useState<number | null>(null);
+  const [linked, setLinked] = useState(false);
   const [exch, setExch] = useState<{ give: Res; get: Res }>({ give: 'fans', get: 'gold' }), [text, setText] = useState('');
   const myPrompt = s.prompts.find((p) => p.player === you), managing = canManage(s, you), table = useMemo(() => standings(s), [s]);
   const logRef = useRef<HTMLDivElement>(null);
@@ -357,6 +370,8 @@ function Table({ g, s }: { g: Game; s: State }) {
         <span className="grow" />
         <span>{waiting.length ? <>Waiting on {waiting.map((m) => <b key={m} style={{ color: COLORS[m] }}> {m === you ? 'you' : s.managers[m].name}</b>)}</> : 'Final whistle'}</span>
         <span className="code">Room {g.room!.code}</span>
+        <button className="small" onClick={() => { navigator.clipboard?.writeText(personalLink(g.room!.code)); setLinked(true); }}>{linked ? 'Link copied' : 'My link'}</button>
+        <button className="small" onClick={g.leave} title="The game is saved. Come back any time.">Leave</button>
       </header>
 
       <div className="cols">

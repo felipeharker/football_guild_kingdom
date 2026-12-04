@@ -1,38 +1,47 @@
 import express from 'express';
 import { createServer } from 'node:http';
 import { randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { act, botAction, createGame, viewFor, waitingOn, RuleError, type State } from '../engine';
+import { openStore } from './store';
 
 interface Seat { token: string; name: string; bot: boolean; ws?: WebSocket; gone?: number }
-interface Room { code: string; seats: Seat[]; state: State | null; touched: number; nextBot: number; windows: Record<number, number> }
+interface Settings { timer: boolean }
+interface Room { code: string; seats: Seat[]; state: State | null; touched: number; nextBot: number; windows: Record<number, number>; settings: Settings }
 
 const BOT_NAMES = ['Baron von Boot', 'Lady Offside', 'Sir Nutmeg', 'The Gaffer', 'Dame Hattrick', 'Old Man Volley'];
-const BOT_DELAY = Number(process.env.BOT_DELAY) || 900, WINDOW_SECONDS = 30, AWAY_SECONDS = 60, IDLE_HOURS = 12;
-const SAVE = path.join(tmpdir(), 'fgk-rooms.json');
+const BOT_DELAY = Number(process.env.BOT_DELAY) || 900, WINDOW_SECONDS = 30, IDLE_DAYS = 60, DONE_DAYS = 14;
 const rooms = new Map<string, Room>();
+const store = await openStore();
+for (const r of await store.loadAll()) if (r?.code) rooms.set(r.code, { ...r, nextBot: 0, windows: {}, settings: { timer: !!r.settings?.timer } });
+console.log(`Rooms are saved to ${store.kind}; ${rooms.size} loaded.`);
 
-// Games survive a process restart on the same machine. A fresh machine starts empty.
-try {
-  if (existsSync(SAVE)) for (const r of JSON.parse(readFileSync(SAVE, 'utf8')) as Room[]) rooms.set(r.code, { ...r, nextBot: 0, windows: {} });
-} catch { /* a corrupt save file just means starting empty */ }
-let dirty = false;
-setInterval(() => {
-  if (!dirty) return;
-  dirty = false;
-  try { writeFileSync(SAVE, JSON.stringify([...rooms.values()].map((r) => ({ ...r, seats: r.seats.map(({ ws, ...s }) => s) })))); } catch { /* disk full or read-only: play on in memory */ }
-}, 5000);
+// Every change is written out within a couple of seconds, and again on shutdown, so a restart or deploy loses nothing.
+const dirty = new Set<string>();
+const plain = (r: Room) => ({ code: r.code, state: r.state, touched: r.touched, settings: r.settings, seats: r.seats.map(({ ws, gone, ...s }) => s) });
+let flushing = false;
+async function flush() {
+  if (flushing) return;
+  flushing = true;
+  for (const code of [...dirty]) {
+    dirty.delete(code);
+    const room = rooms.get(code);
+    try { if (room) await store.save(code, plain(room)); else await store.remove(code); }
+    catch (e) { console.error('save failed', code, (e as Error).message); dirty.add(code); break; }
+  }
+  flushing = false;
+}
+setInterval(flush, 2000);
+for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, async () => { await flush(); process.exit(0); });
 
 const send = (ws: WebSocket | undefined, msg: unknown) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(msg)); };
 function broadcast(room: Room) {
-  room.touched = Date.now(); dirty = true;
+  room.touched = Date.now(); dirty.add(room.code);
   room.seats.forEach((seat, i) => {
-    send(seat.ws, { t: 'room', code: room.code, you: i, started: !!room.state, seats: room.seats.map((s) => ({ name: s.name, bot: s.bot, connected: s.bot || !!s.ws })) });
-    if (room.state) send(seat.ws, { t: 'state', view: viewFor(room.state, i), windowSeconds: WINDOW_SECONDS });
+    send(seat.ws, { t: 'room', code: room.code, you: i, started: !!room.state, timer: room.settings.timer, seats: room.seats.map((s) => ({ name: s.name, bot: s.bot, connected: s.bot || !!s.ws })) });
+    if (room.state) send(seat.ws, { t: 'state', view: viewFor(room.state, i), windowSeconds: room.settings.timer ? WINDOW_SECONDS : 0 });
   });
 }
 function newCode(): string {
@@ -43,7 +52,7 @@ const cleanName = (n: unknown) => String(n ?? '').replace(/[^\p{L}\p{N} .'_-]/gu
 
 function handle(ws: WebSocket, ctx: { room?: Room; seat?: number }, msg: any) {
   if (msg.t === 'create') {
-    const room: Room = { code: newCode(), seats: [], state: null, touched: Date.now(), nextBot: 0, windows: {} };
+    const room: Room = { code: newCode(), seats: [], state: null, touched: Date.now(), nextBot: 0, windows: {}, settings: { timer: false } };
     rooms.set(room.code, room);
     msg = { t: 'join', code: room.code, name: msg.name };
   }
@@ -74,6 +83,9 @@ function handle(ws: WebSocket, ctx: { room?: Room; seat?: number }, msg: any) {
     if (me !== 0) return send(ws, { t: 'error', msg: 'Only the host can change the room.' });
     if (msg.t === 'addBot' && room.seats.length < 6) room.seats.push({ token: '', name: BOT_NAMES.find((n) => !room.seats.some((s) => s.name === n))!, bot: true });
     else if (msg.t === 'removeSeat' && msg.seat > 0 && room.seats[msg.seat]) { room.seats[msg.seat].ws?.close(); room.seats.splice(msg.seat, 1); }
+    else if (msg.t === 'settings') {
+      room.settings = { timer: !!msg.timer };
+    }
     else if (msg.t === 'start') {
       if (room.seats.length < 2) return send(ws, { t: 'error', msg: 'Add at least one more Manager or bot.' });
       room.state = createGame(room.seats.map((s, i) => ({ id: String(i), name: s.name, bot: s.bot })), randomBytes(4).readUInt32LE() % 2147483647);
@@ -92,17 +104,17 @@ function handle(ws: WebSocket, ctx: { room?: Room; seat?: number }, msg: any) {
 setInterval(() => {
   const now = Date.now();
   for (const room of rooms.values()) {
-    if (now - room.touched > IDLE_HOURS * 3600e3) { rooms.delete(room.code); dirty = true; continue; }
     const s = room.state;
+    if (now - room.touched > (s?.phase === 'done' ? DONE_DAYS : IDLE_DAYS) * 86400e3) { rooms.delete(room.code); dirty.add(room.code); continue; }
     if (!s || s.phase === 'done') continue;
     for (const p of s.prompts) if (p.kind === 'window' && !(p.id in room.windows)) room.windows[p.id] = now;
     const waiting = waitingOn(s);
     let actor = -1, action: any = null;
     for (const m of waiting) {
       const seat = room.seats[m];
-      const away = !seat.bot && !seat.ws && now - (seat.gone ?? now) > AWAY_SECONDS * 1000;
-      if ((seat.bot || away) && now >= room.nextBot) { actor = m; action = botAction(s, m); break; }
-      const w = s.prompts.find((p) => p.player === m && p.kind === 'window');
+      // Bots only ever play bot seats. A human seat waits for its human, however long that takes.
+      if (seat.bot) { if (now >= room.nextBot) { actor = m; action = botAction(s, m); break; } continue; }
+      const w = room.settings.timer && s.prompts.find((p) => p.player === m && p.kind === 'window');
       if (w && now - room.windows[w.id] > WINDOW_SECONDS * 1000) { actor = m; action = { type: 'answer', prompt: w.id, pass: true }; break; }
     }
     if (actor < 0 || !action) continue;
@@ -120,7 +132,7 @@ setInterval(() => {
 
 const app = express();
 const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../client/dist');
-app.get('/health', (_req, res) => { res.json({ ok: true, rooms: rooms.size }); });
+app.get('/health', (_req, res) => { res.json({ ok: true, rooms: rooms.size, storage: store.kind.split(' ')[0] }); });
 app.use(express.static(dist));
 app.get('*', (_req, res) => res.sendFile(path.join(dist, 'index.html')));
 const server = createServer(app);
@@ -138,7 +150,7 @@ wss.on('connection', (ws) => {
   });
   ws.on('close', () => {
     const seat = ctx.room?.seats.find((s) => s.ws === ws);
-    if (seat && ctx.room) { seat.ws = undefined; seat.gone = Date.now(); broadcast(ctx.room); }
+    if (seat && ctx.room) { seat.ws = undefined; seat.gone = Date.now(); const touched = ctx.room.touched; broadcast(ctx.room); ctx.room.touched = touched; }
   });
 });
 const port = Number(process.env.PORT) || 3000;

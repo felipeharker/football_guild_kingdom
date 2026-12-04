@@ -13,7 +13,7 @@ npm start          # then open http://localhost:3000
 
 For development, run `npm run dev:server` and `npm run dev:client` in two terminals and open the address Vite prints.
 
-`npm test` plays a few hundred full seasons between bots and checks the rules hold. `npx tsx test/e2e.manual.mts` plays a season through a running server on port 3999.
+`npm test` plays a few hundred full seasons between bots and checks the rules hold. `npx tsx test/e2e.manual.mts` plays a season through a running server on port 3999, and `npx tsx test/persist.manual.mts` checks that a game survives a restart.
 
 ## How it is built
 
@@ -36,12 +36,19 @@ The 1.8E rulebook leaves these open, so the engine picks one reading. Each is a 
 - **Re-rolls** (Defender, Captain, Training Ground, O.A.R.) replace the chosen Player's lowest die. O.A.R. played against a Manager re-rolls a Player's two highest dice.
 - **Goalkeepers** turn 1s into 2s automatically. Sports Medicine Centre is applied automatically where it prevents an injury.
 - **Auctions** are one round of sealed bids among Managers with room in their squad.
-- **Reaction windows.** When another Manager may play a Prestige Card, they get 30 seconds before the game moves on. Only Managers holding a playable card are asked.
+- **Reaction windows.** When another Manager may play a Prestige Card, the game waits for them to play or pass. The host can turn on a 30-second timer for live games. Only Managers holding a playable card are asked.
 - **Trades** are immediate swaps of resources and Players, offered by the Manager whose turn it is. Loans and trading cards or Academies are not in yet.
 - **Kingdom Cup.** Bonuses are applied automatically and Prestige Cards are not played during Cup matches. With five or six Managers the lowest league finishers play the Opening Round. With two or three Managers the bracket shrinks to fit.
 - **Fans' Choice and Market Growth** are only awarded when one Manager is clearly ahead.
 - **Not in yet:** Mercenary Contract and Facility Insurance are left out of the Investment deck.
 
+## Saved games and playing over several days
+
+- Every change is saved within two seconds and again on shutdown, so games survive restarts and deploys. Rooms are kept for 60 days after the last move (14 days once the season is over).
+- Set `DATABASE_URL` to a Postgres connection string to save games in a database (a free Neon database is enough). Without it, games are saved as files in `DATA_DIR`, which only lasts as long as that disk does.
+- A human seat is only ever played by its human. Bots play bot seats and nothing else. The optional 30-second reaction timer, off by default, is the only thing that can pass on a human's behalf.
+- Each Manager has a personal link (the "My link" button) that carries their seat to another browser or device.
+
 ## Hosting
 
-`render.yaml` at the top of the repo describes a free Render web service. Free services sleep after a quiet spell and take up to a minute to wake, and games are kept in memory, so a game in progress is lost if the server restarts or redeploys.
+`render.yaml` at the top of the repo describes a Render web service. On the free plan the server sleeps after a quiet spell and takes up to a minute to wake. With `DATABASE_URL` set, sleeping and redeploys do not lose games.
