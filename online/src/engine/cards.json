@@ -1,0 +1,1665 @@
+{
+ "stadiums": [
+  {
+   "id": "the_fortress",
+   "name": "The Fortress",
+   "provides": "grit",
+   "flavour": "The Fortress is a stadium with four steep stands that seem to close in around the pitch like walls of stone. The pitch is tight, and the home fans seem to loom menacingly over the players, their unified, jeering chants striking fear into the opposition and confidence into the home side."
+  },
+  {
+   "id": "the_old_glory",
+   "name": "The Old Glory",
+   "provides": "fans",
+   "flavour": "The Old Glory stands proudly amongst the Kingdom’s longest-standing stadiums, staking a firm place in the history and heritage of the Great League. It may not match modern tastes anymore, nor have the highest capacity or the most up-to-date facilities, but its stands have rung with the same songs for generations, and many of football’s greatest legends have graced its tunnel."
+  },
+  {
+   "id": "the_merchant_s_bridge",
+   "name": "The Merchant’s Bridge",
+   "provides": "gold",
+   "flavour": "The Merchant’s Bridge is packed with expensive, luxurious amenities for high-paying customers. It is lined with spacious hospitality suites, attended to by a host of servants and rented to Merchant Guilds for a hefty sum. This Stadium proudly bears the name of its highest-paying sponsor, constantly reminding all comers to spend their Gold on the right product."
+  },
+  {
+   "id": "the_artificer_s_arena",
+   "name": "The Artificer’s Arena",
+   "provides": "staff",
+   "flavour": "The Artificer’s Arena is a sleek, modern Stadium, built with the latest magic technologies with the help of the most skilled arcanists. Apart from its comfortable, well-optimised amenities, it also provides a host of offices and enchanting laboratories for the Football Guild to keep its strategies innovative."
+  }
+ ],
+ "players": [
+  {
+   "id": "bruiser",
+   "name": "Bruiser",
+   "stars": 1,
+   "injury": 2,
+   "critical": 1,
+   "matchups": {
+    "grudge_match": 1
+   },
+   "rules": [],
+   "flavour": "The Bruiser is a player whose defining quality is pure aggression, regardless of skill. This ball of rage is impossibly short-tempered, and once that fuse burns, they WILL scythe down the first opposition player they see. They are the first in the referee’s face when a decision is made, they are the first to fly into a nascent brawl, and they are often the first to be expelled to the confines of their team’s changing room.",
+   "count": 4
+  },
+  {
+   "id": "sprinter",
+   "name": "Sprinter",
+   "stars": 1,
+   "injury": 2,
+   "critical": 1,
+   "matchups": {
+    "counter_attack": 1
+   },
+   "rules": [],
+   "flavour": "The Sprinter is often called a ‘Pace Merchant’. Their touch on the ball is poor. Their positioning off the ball is even worse. They can’t hit a pass further than 10 yards, and they can barely hit the side of their stadium when they shoot. Yet, for their many, many shortcomings as a Football player- they are extremely, superhumanly bloody fast.",
+   "count": 4
+  },
+  {
+   "id": "passer",
+   "name": "Passer",
+   "stars": 1,
+   "injury": 2,
+   "critical": 1,
+   "matchups": {
+    "geigen_press": 1
+   },
+   "rules": [],
+   "flavour": "The Passer moves across the pitch about as fast as a rock and can’t really be asked to drop back to defend or make any runs into the opposition’s penalty box. You certainly don’t see an ‘athlete’ when you look at them. Yet, for some unknowable reason, this player can ping unbelievable passes with pinpoint precision.",
+   "count": 4
+  },
+  {
+   "id": "big_lad",
+   "name": "Big Lad",
+   "stars": 1,
+   "injury": 2,
+   "critical": 1,
+   "matchups": {
+    "low_block": 1
+   },
+   "rules": [],
+   "flavour": "The Big Lad is precisely what he sounds like- a Big Lad. Standing head and shoulders above opposition players- literally, if not in terms of skill, or ability, or intelligence, or athleticism- the Big Lad is a perfect target for crosses into the box, where he can slam headers into the back of the net where other players couldn’t even get close to the ball.",
+   "count": 4
+  },
+  {
+   "id": "enforcer",
+   "name": "Enforcer",
+   "stars": 2,
+   "injury": 3,
+   "critical": 2,
+   "matchups": {
+    "grudge_match": 1,
+    "dark_arts": -1
+   },
+   "rules": [],
+   "flavour": "The Enforcer is a strongman amongst their teammates, with an attitude and tackles both hard as stone. They’ll give anyone an earful- their teammates, the opposition, the referee, their Manager, and even unsuspecting fans in the audience. If they see a Player on the other team that needs humbling, they won’t hesitate to fly in with a challenge that would earn them time in the Lord’s Dungeon were it not on a football pitch.",
+   "count": 3
+  },
+  {
+   "id": "winger",
+   "name": "Winger",
+   "stars": 2,
+   "injury": 5,
+   "critical": 3,
+   "matchups": {
+    "low_block": -1,
+    "counter_attack": 1
+   },
+   "rules": [
+    "+2 for every 6 rolled by this Player."
+   ],
+   "flavour": "The Winger is a quick-footed attacking player who loves nothing more than running down the sideline, dribbling past defenders, crossing the ball into the box, or cutting inside and shooting. They inject joy and pace into the game but are often a target for the opposition’s most dangerous tackles.",
+   "count": 3
+  },
+  {
+   "id": "striker",
+   "name": "Striker",
+   "stars": 2,
+   "injury": 4,
+   "critical": 2,
+   "matchups": {
+    "low_block": 1
+   },
+   "rules": [
+    "+1 Bonus",
+    "+1D6 if fielded alongside a Winger."
+   ],
+   "flavour": "The Striker is the focal point of an attack, running down the middle to either hold up the ball or finish scoring chances. That’s about it. No, really- that’s all they do. Bloody good at it, though.",
+   "count": 3
+  },
+  {
+   "id": "midfielder",
+   "name": "Midfielder",
+   "stars": 2,
+   "injury": 4,
+   "critical": 2,
+   "matchups": {},
+   "rules": [
+    "+1 Bonus to each fielded Player."
+   ],
+   "flavour": "The Midfielder is a versatile, jack-of-all-trades but master-of-none type player. They can slot into just about any system and do a solid job for their Manager. They pass the ball well, drop back to defend when needed, and take the odd shot at goal if there’s a generous opening.",
+   "count": 3
+  },
+  {
+   "id": "defender",
+   "name": "Defender",
+   "stars": 2,
+   "injury": 3,
+   "critical": 2,
+   "matchups": {
+    "geigen_press": -1
+   },
+   "rules": [
+    "One Player may re-roll their lowest D6 roll."
+   ],
+   "flavour": "The Defender is a no-nonsense stopper, always eager to spend 90 minutes sitting close in front of their goalkeeper, ready to step up against any oncoming attacker. They will put their body on the line without hesitation if it means stopping the ball from hitting the back of their net and celebrate their successful tackles as if they had scored a goal.",
+   "count": 3
+  },
+  {
+   "id": "shot_stopper",
+   "name": "Shot-Stopper",
+   "stars": 2,
+   "injury": 3,
+   "critical": 2,
+   "matchups": {},
+   "rules": [
+    "One Player may turn a roll of 1 into a 2."
+   ],
+   "flavour": "The Shot-Stopper is a good, old-fashioned goalkeeper. They are hopeless with their feet - but their hands are always there to block, catch, and punch any balls that come close to goal.",
+   "count": 3
+  },
+  {
+   "id": "charlatan",
+   "name": "Charlatan",
+   "stars": 2,
+   "injury": 4,
+   "critical": 2,
+   "matchups": {
+    "dark_arts": 1,
+    "grudge_match": -1
+   },
+   "rules": [
+    "If this Player rolls a 6, draw 1 Grit after the Matchday."
+   ],
+   "flavour": "The Charlatan is a true wind-up merchant - being annoying comes almost naturally to them. They are constantly getting in the other team’s heads, drawing fouls and encouraging rash decisions. Just don’t ask them about sportsmanship.",
+   "count": 3
+  },
+  {
+   "id": "flair_forward",
+   "name": "Flair Forward",
+   "stars": 3,
+   "injury": 8,
+   "critical": 5,
+   "matchups": {
+    "counter_attack": 1,
+    "low_block": -1
+   },
+   "rules": [
+    "+2 per every 6 rolled by this Player.",
+    "+1 Fan per Matchday when this Player is fielded."
+   ],
+   "flavour": "The Flair Forward is a mercurial, flashy player who, above all else, plays Football to have fun and to entertain the crowd. They will sport the most flamboyant haircuts, wear the shiniest boots, and try the most audacious tricks on the ball.",
+   "count": 2
+  },
+  {
+   "id": "poacher",
+   "name": "Poacher",
+   "stars": 3,
+   "injury": 7,
+   "critical": 4,
+   "matchups": {
+    "low_block": 1
+   },
+   "rules": [
+    "If you lose a Matchday by less than 6 points, you may instead automatically earn a Draw."
+   ],
+   "flavour": "The Poacher is a true master of stealing a goal whenever there’s a half-chance. Their positioning is consistently perfect, latching onto any pass, loose ball, or errant bounce that might happen in their opposition’s penalty box.",
+   "count": 2
+  },
+  {
+   "id": "captain",
+   "name": "Captain",
+   "stars": 3,
+   "injury": 5,
+   "critical": 3,
+   "matchups": {
+    "grudge_match": 1,
+    "dark_arts": 1
+   },
+   "rules": [
+    "While the Captain is in play on a Matchday, all Players fielded by this Manager may re-roll 1D6, but must take the new roll.",
+    "+1 Grit per Matchday."
+   ],
+   "flavour": "The Captain is a standout leader among players, inspiring their teammates with a resilient attitude, confident communication, and a willingness to set a high standard with their work ethic.",
+   "count": 2
+  },
+  {
+   "id": "playmaker",
+   "name": "Playmaker",
+   "stars": 3,
+   "injury": 7,
+   "critical": 4,
+   "matchups": {},
+   "rules": [
+    "+1D6 to Sprinter, Big Lad, Winger, Striker, Flair Forward, Poacher, Star Forward"
+   ],
+   "flavour": "The Playmaker is an expert of creativity on the pitch, weaving perfect touches and pinpoint passes to single-handedly create goalscoring chances for their team. They are the beating heart of their team’s attack, seeming to peer into the future with every touch of the ball.",
+   "count": 2
+  },
+  {
+   "id": "engine",
+   "name": "Engine",
+   "stars": 3,
+   "injury": 6,
+   "critical": 4,
+   "matchups": {
+    "possession": 1
+   },
+   "rules": [
+    "+2 Bonus to each fielded Player."
+   ],
+   "flavour": "The Engine is an icon of work ethic, seeming to draw upon an infinite reservoir of stamina as they sprint without pause for nearly every minute of every match. In fact, as matches wear on and the other players on the pitch tire themselves out, the Engine seems to become more energised and faster.",
+   "count": 2
+  },
+  {
+   "id": "sweeper",
+   "name": "Sweeper",
+   "stars": 3,
+   "injury": 6,
+   "critical": 3,
+   "matchups": {
+    "counter_attack": 1,
+    "possession": 1
+   },
+   "rules": [
+    "+1 Bonus to each fielded Player"
+   ],
+   "flavour": "The Sweeper plays behind the midfield, either as a midfielder or as a defender, and is dedicated to winning the ball back, stopping counter-attacks early, and collecting loose balls before they become a threat. They provide a close link between Defense and Midfield and an important level of insurance behind every attack.",
+   "count": 2
+  },
+  {
+   "id": "skilled_defender",
+   "name": "Skilled Defender",
+   "stars": 3,
+   "injury": 6,
+   "critical": 3,
+   "matchups": {
+    "grudge_match": 1,
+    "geigen_press": -1
+   },
+   "rules": [
+    "Two Players may re-roll their lowest D6 roll."
+   ],
+   "flavour": "The Skilled Defender is an expert stopper who gives opposition attackers nightmares as they steal the ball away with neat tackles and nearly prophetic positioning. They are not only dedicated to stopping the ball from getting past them, but they are also highly intelligent, experienced, and skilled on and off the ball.",
+   "count": 2
+  },
+  {
+   "id": "goalkeeper",
+   "name": "Goalkeeper",
+   "stars": 3,
+   "injury": 6,
+   "critical": 3,
+   "matchups": {},
+   "rules": [
+    "Two Players may turn a roll of 1 into a 2.",
+    "+1 Bonus to Defender, Sweeper, Skilled Defender, and Master Defender."
+   ],
+   "flavour": "The Goalkeeper stands alone as the final barrier between their Guild and disaster, commanding the penalty box with confidence and throwing themselves toward shots that seem certain to find the net. Their reflexes are extraordinary, their courage bordering on madness, and when every defender has been beaten, they can still rescue their teammates with one impossible save.",
+   "count": 2
+  },
+  {
+   "id": "star_forward",
+   "name": "Star Forward",
+   "stars": 4,
+   "injury": 11,
+   "critical": 6,
+   "matchups": {
+    "derby_day": 1,
+    "low_block": -1
+   },
+   "rules": [
+    "+2 per every 6 rolled by this Player.",
+    "+1 Fan per Matchday when this Player is fielded."
+   ],
+   "flavour": "The Star Forward can be counted among the greatest attacking players across the Kingdom. They are steeped in fame and treated as royalty by fans and Guilds alike; peasants and nobles alike flock to their local arenas as soon as they hear that such a player will be stepping onto the pitch.",
+   "count": 1
+  },
+  {
+   "id": "maestro",
+   "name": "Maestro",
+   "stars": 4,
+   "injury": 10,
+   "critical": 6,
+   "matchups": {
+    "derby_day": 1
+   },
+   "rules": [
+    "+2D6 to Sprinter, Big Lad, Winger, Striker, Flair Forward, Poacher, Star Forward"
+   ],
+   "flavour": "The Maestro is one of the greatest conductors of football matches that has ever graced a pitch, controlling the tempo and direction of the game with unbelievable coolness and composure. Their vision for a pass is breathtaking, their control effortless. Though they may not cover themselves in as much fame as the Star Forward, their majesty will forever be undisputed.",
+   "count": 1
+  },
+  {
+   "id": "master_defender",
+   "name": "Master Defender",
+   "stars": 4,
+   "injury": 9,
+   "critical": 5,
+   "matchups": {
+    "grudge_match": 2,
+    "derby_day": 1,
+    "geigen_press": -1
+   },
+   "rules": [
+    "Two Players may re-roll their lowest D6 roll."
+   ],
+   "flavour": "The Master Defender is a seemingly impossible obstacle to any oncoming attackers, with an aura of dominance powerful enough to single-handedly cause opposing teams to abandon all hope of scoring a goal. They are perennially underrated by the masses, but those who understand the importance of Defence will never doubt this player’s legendary status.",
+   "count": 1
+  },
+  {
+   "id": "legendary_keeper",
+   "name": "Legendary Keeper",
+   "stars": 4,
+   "injury": 8,
+   "critical": 4,
+   "matchups": {},
+   "rules": [
+    "Two Players may turn a roll of 1 into a 2.",
+    "+1D6 Bonus to Defender, Sweeper, Skilled Defender, and Master Defender."
+   ],
+   "flavour": "The Legendary Keeper is an almost mythical presence between the posts, seeming to stretch beyond mortal limits whenever the ball flies toward their goal. They command their defenders with absolute authority, smother danger before it can fully form, and produce impossible saves that leave opposition players staring in disbelief. When the rest of the team falters, the Legendary Keeper remains.",
+   "count": 1
+  }
+ ],
+ "matchdays": [
+  {
+   "id": "derby_day_i_home",
+   "name": "Derby Day, I (Home)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 1,
+   "venue": "home",
+   "win": 23,
+   "draw": 18,
+   "rule": "If you win this match, draw 2 Fans. If you lose this match, discard up to 2 Fans. If you earn a draw, you do not draw or discard any cards.",
+   "flavour": "Your Guild face their fierce rivals. Even if not an important match in the Great League or in the Kingdom Cup, this game has massive stakes among the opposing fanbases, to whom bragging rights are almost as important as trophies. There will be harsh tackles, there will be jeering and sneering from the audience, there will be brawls, and most importantly: there will be entertainment.",
+   "count": 1
+  },
+  {
+   "id": "grudge_match_i_home",
+   "name": "Grudge Match, I (Home)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 1,
+   "venue": "home",
+   "win": 24,
+   "draw": 17,
+   "rule": "If you win this match, draw 2 Grit. If you lose this match, discard up to 2 Grit. If you earn a draw, draw 1 Grit.",
+   "flavour": "In this match, both teams seem to be playing with a distinct chip on their shoulder. Every tackle is brutal, with studs up and victims flying. Scuffles and brawls seem to break out every few minutes, with the referee as good as anonymous as he shirks into the background out of fear for his own safety- if the game doesn’t have to be called off from too many red cards, it’ll be a good day.",
+   "count": 1
+  },
+  {
+   "id": "low_block_i_home",
+   "name": "Low Block, I (Home)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 1,
+   "venue": "home",
+   "win": 22,
+   "draw": 10,
+   "rule": "When a Player rolls a 6,  their additional D6 roll(s) cannot increase the team’s total score by more than 3 points - even if the roll is higher than 3. Additional rolls of 6 still allow the Manager to add further D6 rolls, but the same limitation applies.",
+   "flavour": "In this match, your Guild faces a tough, tightly-organized, starkly defensive team. They’re not here to entertain- they’re here to get a point or three. They will happily put ten men defending behind the ball, crowding their own half of the pitch and breaking on the counter-attack if they get the chance.",
+   "count": 1
+  },
+  {
+   "id": "counter_attack_i_home",
+   "name": "Counter-Attack, I (Home)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 1,
+   "venue": "home",
+   "win": 20,
+   "draw": 16,
+   "rule": "For each 1 that you roll, this Matchday’s Difficulty Ratings increase by 4.",
+   "flavour": "In this match, your Guild faces a defensive team, well-drilled to keep goals out and build pressure until an opportunity to break presents itself. As soon as they win the ball, they fly forward freely and ferociously, rushing towards their opponents’ goal.",
+   "count": 1
+  },
+  {
+   "id": "possession_i_home",
+   "name": "Possession, I (Home)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 1,
+   "venue": "home",
+   "win": 20,
+   "draw": 16,
+   "rule": "If you lose this Matchday, immediately discard 1 Staff, if you have any.",
+   "flavour": "In this match, your Guild faces a highly technical, passing-focused team. They try to minimize risk by maintaining possession of the ball, attacking conservatively and going for goal only when a chance is very likely to result in a goal.",
+   "count": 1
+  },
+  {
+   "id": "geigen_press_i_home",
+   "name": "Geigen-Press, I (Home)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 1,
+   "venue": "home",
+   "win": 19,
+   "draw": 17,
+   "rule": "If you lose this Matchday, immediately discard 1 Grit, if you have any.",
+   "flavour": "In this match, your Guild faces a team that try to win the ball back high up the pitch with an intense, lightning-quick press. As soon as the ball goes to the feet of a defender or the goalkeeper, you can be sure that they will look up to see two or three opposition players barreling towards them at full sprint.",
+   "count": 1
+  },
+  {
+   "id": "dark_arts_i_home",
+   "name": "Dark Arts, I (Home)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 1,
+   "venue": "home",
+   "win": 21,
+   "draw": 15,
+   "rule": "If you win this Matchday, draw 1 Grit.",
+   "flavour": "In this match, your Guild faces a team that does not hesitate to employ strategies that most would call ‘under-handed’. They will waste time, dive, whine, and provoke their way to a result- relying as much on their ability to frustrate and fluster an opponent as they do on the skill of their players or the solidity of their tactics. If you lose this Matchday, immediately discard 1 Prestige Card, if you have any.",
+   "count": 1
+  },
+  {
+   "id": "derby_day_ii_home",
+   "name": "Derby Day, II (Home)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 2,
+   "venue": "home",
+   "win": 31,
+   "draw": 24,
+   "rule": "If you win this match, draw 2 Fans. If you lose this match, discard up to 2 Fans. If you earn a draw, you do not draw or discard any cards.",
+   "flavour": "Your Guild face their fierce rivals. Even if not an important match in the Great League or in the Kingdom Cup, this game has massive stakes among the opposing fanbases, to whom bragging rights are almost as important as trophies. There will be harsh tackles, there will be jeering and sneering from the audience, there will be brawls, and most importantly: there will be entertainment.",
+   "count": 3
+  },
+  {
+   "id": "grudge_match_ii_home",
+   "name": "Grudge Match, II (Home)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 2,
+   "venue": "home",
+   "win": 32,
+   "draw": 23,
+   "rule": "If you win this match, draw 2 Grit. If you lose this match, discard up to 2 Grit. If you earn a draw, draw 1 Grit.",
+   "flavour": "In this match, both teams seem to be playing with a distinct chip on their shoulder. Every tackle is brutal, with studs up and victims flying. Scuffles and brawls seem to break out every few minutes, with the referee as good as anonymous as he shirks into the background out of fear for his own safety- if the game doesn’t have to be called off from too many red cards, it’ll be a good day.",
+   "count": 3
+  },
+  {
+   "id": "low_block_ii_home",
+   "name": "Low Block, II (Home)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 2,
+   "venue": "home",
+   "win": 30,
+   "draw": 19,
+   "rule": "When a Player rolls a 6,  their additional D6 roll(s) cannot increase the team’s total score by more than 3 points - even if the roll is higher than 3. Additional rolls of 6 still allow the Manager to add further D6 rolls, but the same limitation applies.",
+   "flavour": "In this match, your Guild faces a tough, tightly-organized, starkly defensive team. They’re not here to entertain- they’re here to get a point or three. They will happily put ten men defending behind the ball, crowding their own half of the pitch and breaking on the counter-attack if they get the chance.",
+   "count": 3
+  },
+  {
+   "id": "counter_attack_ii_home",
+   "name": "Counter-Attack, II (Home)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 2,
+   "venue": "home",
+   "win": 28,
+   "draw": 22,
+   "rule": "For each 1 that you roll, this Matchday’s Difficulty Ratings increase by 4.",
+   "flavour": "In this match, your Guild faces a defensive team, well-drilled to keep goals out and build pressure until an opportunity to break presents itself. As soon as they win the ball, they fly forward freely and ferociously, rushing towards their opponents’ goal.",
+   "count": 3
+  },
+  {
+   "id": "possession_ii_home",
+   "name": "Possession, II (Home)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 2,
+   "venue": "home",
+   "win": 28,
+   "draw": 22,
+   "rule": "If you lose this Matchday, immediately discard 1 Staff, if you have any.",
+   "flavour": "In this match, your Guild faces a highly technical, passing-focused team. They try to minimize risk by maintaining possession of the ball, attacking conservatively and going for goal only when a chance is very likely to result in a goal.",
+   "count": 3
+  },
+  {
+   "id": "geigen_press_ii_home",
+   "name": "Geigen-Press, II (Home)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 2,
+   "venue": "home",
+   "win": 27,
+   "draw": 23,
+   "rule": "If you lose this Matchday, immediately discard 1 Grit, if you have any.",
+   "flavour": "In this match, your Guild faces a team that try to win the ball back high up the pitch with an intense, lightning-quick press. As soon as the ball goes to the feet of a defender or the goalkeeper, you can be sure that they will look up to see two or three opposition players barreling towards them at full sprint.",
+   "count": 3
+  },
+  {
+   "id": "dark_arts_ii_home",
+   "name": "Dark Arts, II (Home)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 2,
+   "venue": "home",
+   "win": 29,
+   "draw": 21,
+   "rule": "If you win this Matchday, draw 1 Grit.",
+   "flavour": "In this match, your Guild faces a team that does not hesitate to employ strategies that most would call ‘under-handed’. They will waste time, dive, whine, and provoke their way to a result- relying as much on their ability to frustrate and fluster an opponent as they do on the skill of their players or the solidity of their tactics. If you lose this Matchday, immediately discard 1 Prestige Card, if you have any.",
+   "count": 3
+  },
+  {
+   "id": "derby_day_iii_home",
+   "name": "Derby Day, III (Home)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 3,
+   "venue": "home",
+   "win": 39,
+   "draw": 30,
+   "rule": "If you win this match, draw 2 Fans. If you lose this match, discard up to 2 Fans. If you earn a draw, you do not draw or discard any cards.",
+   "flavour": "Your Guild face their fierce rivals. Even if not an important match in the Great League or in the Kingdom Cup, this game has massive stakes among the opposing fanbases, to whom bragging rights are almost as important as trophies. There will be harsh tackles, there will be jeering and sneering from the audience, there will be brawls, and most importantly: there will be entertainment.",
+   "count": 3
+  },
+  {
+   "id": "grudge_match_iii_home",
+   "name": "Grudge Match, III (Home)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 3,
+   "venue": "home",
+   "win": 40,
+   "draw": 29,
+   "rule": "If you win this match, draw 2 Grit. If you lose this match, discard up to 2 Grit. If you earn a draw, draw 1 Grit.",
+   "flavour": "In this match, both teams seem to be playing with a distinct chip on their shoulder. Every tackle is brutal, with studs up and victims flying. Scuffles and brawls seem to break out every few minutes, with the referee as good as anonymous as he shirks into the background out of fear for his own safety- if the game doesn’t have to be called off from too many red cards, it’ll be a good day.",
+   "count": 3
+  },
+  {
+   "id": "low_block_iii_home",
+   "name": "Low Block, III (Home)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 3,
+   "venue": "home",
+   "win": 38,
+   "draw": 24,
+   "rule": "When a Player rolls a 6,  their additional D6 roll(s) cannot increase the team’s total score by more than 3 points - even if the roll is higher than 3. Additional rolls of 6 still allow the Manager to add further D6 rolls, but the same limitation applies.",
+   "flavour": "In this match, your Guild faces a tough, tightly-organized, starkly defensive team. They’re not here to entertain- they’re here to get a point or three. They will happily put ten men defending behind the ball, crowding their own half of the pitch and breaking on the counter-attack if they get the chance.",
+   "count": 3
+  },
+  {
+   "id": "counter_attack_iii_home",
+   "name": "Counter-Attack, III (Home)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 3,
+   "venue": "home",
+   "win": 36,
+   "draw": 28,
+   "rule": "For each 1 that you roll, this Matchday’s Difficulty Ratings increase by 4.",
+   "flavour": "In this match, your Guild faces a defensive team, well-drilled to keep goals out and build pressure until an opportunity to break presents itself. As soon as they win the ball, they fly forward freely and ferociously, rushing towards their opponents’ goal.",
+   "count": 3
+  },
+  {
+   "id": "possession_iii_home",
+   "name": "Possession, III (Home)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 3,
+   "venue": "home",
+   "win": 36,
+   "draw": 28,
+   "rule": "If you lose this Matchday, immediately discard 1 Staff, if you have any.",
+   "flavour": "In this match, your Guild faces a highly technical, passing-focused team. They try to minimize risk by maintaining possession of the ball, attacking conservatively and going for goal only when a chance is very likely to result in a goal.",
+   "count": 3
+  },
+  {
+   "id": "geigen_press_iii_home",
+   "name": "Geigen-Press, III (Home)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 3,
+   "venue": "home",
+   "win": 35,
+   "draw": 29,
+   "rule": "If you lose this Matchday, immediately discard 1 Grit, if you have any.",
+   "flavour": "In this match, your Guild faces a team that try to win the ball back high up the pitch with an intense, lightning-quick press. As soon as the ball goes to the feet of a defender or the goalkeeper, you can be sure that they will look up to see two or three opposition players barreling towards them at full sprint.",
+   "count": 3
+  },
+  {
+   "id": "dark_arts_iii_home",
+   "name": "Dark Arts, III (Home)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 3,
+   "venue": "home",
+   "win": 37,
+   "draw": 27,
+   "rule": "If you win this Matchday, draw 1 Grit.",
+   "flavour": "In this match, your Guild faces a team that does not hesitate to employ strategies that most would call ‘under-handed’. They will waste time, dive, whine, and provoke their way to a result- relying as much on their ability to frustrate and fluster an opponent as they do on the skill of their players or the solidity of their tactics. If you lose this Matchday, immediately discard 1 Prestige Card, if you have any.",
+   "count": 3
+  },
+  {
+   "id": "derby_day_iv_home",
+   "name": "Derby Day, IV (Home)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 4,
+   "venue": "home",
+   "win": 47,
+   "draw": 36,
+   "rule": "If you win this match, draw 2 Fans. If you lose this match, discard up to 2 Fans. If you earn a draw, you do not draw or discard any cards.",
+   "flavour": "Your Guild face their fierce rivals. Even if not an important match in the Great League or in the Kingdom Cup, this game has massive stakes among the opposing fanbases, to whom bragging rights are almost as important as trophies. There will be harsh tackles, there will be jeering and sneering from the audience, there will be brawls, and most importantly: there will be entertainment.",
+   "count": 2
+  },
+  {
+   "id": "grudge_match_iv_home",
+   "name": "Grudge Match, IV (Home)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 4,
+   "venue": "home",
+   "win": 48,
+   "draw": 35,
+   "rule": "If you win this match, draw 2 Grit. If you lose this match, discard up to 2 Grit. If you earn a draw, draw 1 Grit.",
+   "flavour": "In this match, both teams seem to be playing with a distinct chip on their shoulder. Every tackle is brutal, with studs up and victims flying. Scuffles and brawls seem to break out every few minutes, with the referee as good as anonymous as he shirks into the background out of fear for his own safety- if the game doesn’t have to be called off from too many red cards, it’ll be a good day.",
+   "count": 2
+  },
+  {
+   "id": "low_block_iv_home",
+   "name": "Low Block, IV (Home)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 4,
+   "venue": "home",
+   "win": 46,
+   "draw": 28,
+   "rule": "When a Player rolls a 6,  their additional D6 roll(s) cannot increase the team’s total score by more than 3 points - even if the roll is higher than 3. Additional rolls of 6 still allow the Manager to add further D6 rolls, but the same limitation applies.",
+   "flavour": "In this match, your Guild faces a tough, tightly-organized, starkly defensive team. They’re not here to entertain- they’re here to get a point or three. They will happily put ten men defending behind the ball, crowding their own half of the pitch and breaking on the counter-attack if they get the chance.",
+   "count": 2
+  },
+  {
+   "id": "counter_attack_iv_home",
+   "name": "Counter-Attack, IV (Home)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 4,
+   "venue": "home",
+   "win": 44,
+   "draw": 34,
+   "rule": "For each 1 that you roll, this Matchday’s Difficulty Ratings increase by 4.",
+   "flavour": "In this match, your Guild faces a defensive team, well-drilled to keep goals out and build pressure until an opportunity to break presents itself. As soon as they win the ball, they fly forward freely and ferociously, rushing towards their opponents’ goal.",
+   "count": 2
+  },
+  {
+   "id": "possession_iv_home",
+   "name": "Possession, IV (Home)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 4,
+   "venue": "home",
+   "win": 44,
+   "draw": 34,
+   "rule": "If you lose this Matchday, immediately discard 1 Staff, if you have any.",
+   "flavour": "In this match, your Guild faces a highly technical, passing-focused team. They try to minimize risk by maintaining possession of the ball, attacking conservatively and going for goal only when a chance is very likely to result in a goal.",
+   "count": 2
+  },
+  {
+   "id": "geigen_press_iv_home",
+   "name": "Geigen-Press, IV (Home)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 4,
+   "venue": "home",
+   "win": 43,
+   "draw": 35,
+   "rule": "If you lose this Matchday, immediately discard 1 Grit, if you have any.",
+   "flavour": "In this match, your Guild faces a team that try to win the ball back high up the pitch with an intense, lightning-quick press. As soon as the ball goes to the feet of a defender or the goalkeeper, you can be sure that they will look up to see two or three opposition players barreling towards them at full sprint.",
+   "count": 2
+  },
+  {
+   "id": "dark_arts_iv_home",
+   "name": "Dark Arts, IV (Home)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 4,
+   "venue": "home",
+   "win": 45,
+   "draw": 33,
+   "rule": "If you win this Matchday, draw 1 Grit.",
+   "flavour": "In this match, your Guild faces a team that does not hesitate to employ strategies that most would call ‘under-handed’. They will waste time, dive, whine, and provoke their way to a result- relying as much on their ability to frustrate and fluster an opponent as they do on the skill of their players or the solidity of their tactics. If you lose this Matchday, immediately discard 1 Prestige Card, if you have any.",
+   "count": 2
+  },
+  {
+   "id": "derby_day_v_home",
+   "name": "Derby Day, V (Home)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 5,
+   "venue": "home",
+   "win": 55,
+   "draw": 44,
+   "rule": "If you win this match, draw 2 Fans. If you lose this match, discard up to 2 Fans. If you earn a draw, you do not draw or discard any cards.",
+   "flavour": "Your Guild face their fierce rivals. Even if not an important match in the Great League or in the Kingdom Cup, this game has massive stakes among the opposing fanbases, to whom bragging rights are almost as important as trophies. There will be harsh tackles, there will be jeering and sneering from the audience, there will be brawls, and most importantly: there will be entertainment.",
+   "count": 1
+  },
+  {
+   "id": "grudge_match_v_home",
+   "name": "Grudge Match, V (Home)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 5,
+   "venue": "home",
+   "win": 56,
+   "draw": 43,
+   "rule": "If you win this match, draw 2 Grit. If you lose this match, discard up to 2 Grit. If you earn a draw, draw 1 Grit.",
+   "flavour": "In this match, both teams seem to be playing with a distinct chip on their shoulder. Every tackle is brutal, with studs up and victims flying. Scuffles and brawls seem to break out every few minutes, with the referee as good as anonymous as he shirks into the background out of fear for his own safety- if the game doesn’t have to be called off from too many red cards, it’ll be a good day.",
+   "count": 1
+  },
+  {
+   "id": "low_block_v_home",
+   "name": "Low Block, V (Home)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 5,
+   "venue": "home",
+   "win": 54,
+   "draw": 36,
+   "rule": "When a Player rolls a 6,  their additional D6 roll(s) cannot increase the team’s total score by more than 3 points - even if the roll is higher than 3. Additional rolls of 6 still allow the Manager to add further D6 rolls, but the same limitation applies.",
+   "flavour": "In this match, your Guild faces a tough, tightly-organized, starkly defensive team. They’re not here to entertain- they’re here to get a point or three. They will happily put ten men defending behind the ball, crowding their own half of the pitch and breaking on the counter-attack if they get the chance.",
+   "count": 1
+  },
+  {
+   "id": "counter_attack_v_home",
+   "name": "Counter-Attack, V (Home)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 5,
+   "venue": "home",
+   "win": 52,
+   "draw": 42,
+   "rule": "For each 1 that you roll, this Matchday’s Difficulty Ratings increase by 4.",
+   "flavour": "In this match, your Guild faces a defensive team, well-drilled to keep goals out and build pressure until an opportunity to break presents itself. As soon as they win the ball, they fly forward freely and ferociously, rushing towards their opponents’ goal.",
+   "count": 1
+  },
+  {
+   "id": "possession_v_home",
+   "name": "Possession, V (Home)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 5,
+   "venue": "home",
+   "win": 52,
+   "draw": 42,
+   "rule": "If you lose this Matchday, immediately discard 1 Staff, if you have any.",
+   "flavour": "In this match, your Guild faces a highly technical, passing-focused team. They try to minimize risk by maintaining possession of the ball, attacking conservatively and going for goal only when a chance is very likely to result in a goal.",
+   "count": 1
+  },
+  {
+   "id": "geigen_press_v_home",
+   "name": "Geigen-Press, V (Home)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 5,
+   "venue": "home",
+   "win": 51,
+   "draw": 43,
+   "rule": "If you lose this Matchday, immediately discard 1 Grit, if you have any.",
+   "flavour": "In this match, your Guild faces a team that try to win the ball back high up the pitch with an intense, lightning-quick press. As soon as the ball goes to the feet of a defender or the goalkeeper, you can be sure that they will look up to see two or three opposition players barreling towards them at full sprint.",
+   "count": 1
+  },
+  {
+   "id": "dark_arts_v_home",
+   "name": "Dark Arts, V (Home)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 5,
+   "venue": "home",
+   "win": 53,
+   "draw": 41,
+   "rule": "If you win this Matchday, draw 1 Grit.",
+   "flavour": "In this match, your Guild faces a team that does not hesitate to employ strategies that most would call ‘under-handed’. They will waste time, dive, whine, and provoke their way to a result- relying as much on their ability to frustrate and fluster an opponent as they do on the skill of their players or the solidity of their tactics. If you lose this Matchday, immediately discard 1 Prestige Card, if you have any.",
+   "count": 1
+  },
+  {
+   "id": "derby_day_i_away",
+   "name": "Derby Day, I (Away)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 1,
+   "venue": "away",
+   "win": 23,
+   "draw": 18,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "grudge_match_i_away",
+   "name": "Grudge Match, I (Away)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 1,
+   "venue": "away",
+   "win": 24,
+   "draw": 17,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "low_block_i_away",
+   "name": "Low Block, I (Away)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 1,
+   "venue": "away",
+   "win": 22,
+   "draw": 10,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "counter_attack_i_away",
+   "name": "Counter-Attack, I (Away)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 1,
+   "venue": "away",
+   "win": 20,
+   "draw": 16,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "possession_i_away",
+   "name": "Possession, I (Away)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 1,
+   "venue": "away",
+   "win": 20,
+   "draw": 16,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "geigen_press_i_away",
+   "name": "Geigen-Press, I (Away)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 1,
+   "venue": "away",
+   "win": 19,
+   "draw": 17,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "dark_arts_i_away",
+   "name": "Dark Arts, I (Away)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 1,
+   "venue": "away",
+   "win": 21,
+   "draw": 15,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "derby_day_ii_away",
+   "name": "Derby Day, II (Away)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 2,
+   "venue": "away",
+   "win": 31,
+   "draw": 24,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "grudge_match_ii_away",
+   "name": "Grudge Match, II (Away)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 2,
+   "venue": "away",
+   "win": 32,
+   "draw": 23,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "low_block_ii_away",
+   "name": "Low Block, II (Away)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 2,
+   "venue": "away",
+   "win": 30,
+   "draw": 19,
+   "rule": "When a Player rolls a 6,  their additional D6 roll(s) cannot increase the team’s total score by more than 3 points - even if the roll is higher than 3. Additional rolls of 6 still allow the Manager to add further D6 rolls, but the same limitation applies.",
+   "flavour": "In this match, your Guild faces a tough, tightly-organized, starkly defensive team. They’re not here to entertain- they’re here to get a point or three. They will happily put ten men defending behind the ball, crowding their own half of the pitch and breaking on the counter-attack if they get the chance.",
+   "count": 3
+  },
+  {
+   "id": "counter_attack_ii_away",
+   "name": "Counter-Attack, II (Away)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 2,
+   "venue": "away",
+   "win": 28,
+   "draw": 22,
+   "rule": "For each 1 that you roll, this Matchday’s Difficulty Ratings increase by 4.",
+   "flavour": "In this match, your Guild faces a defensive team, well-drilled to keep goals out and build pressure until an opportunity to break presents itself. As soon as they win the ball, they fly forward freely and ferociously, rushing towards their opponents’ goal.",
+   "count": 3
+  },
+  {
+   "id": "possession_ii_away",
+   "name": "Possession, II (Away)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 2,
+   "venue": "away",
+   "win": 28,
+   "draw": 22,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "geigen_press_ii_away",
+   "name": "Geigen-Press, II (Away)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 2,
+   "venue": "away",
+   "win": 27,
+   "draw": 23,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "dark_arts_ii_away",
+   "name": "Dark Arts, II (Away)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 2,
+   "venue": "away",
+   "win": 29,
+   "draw": 21,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "derby_day_iii_away",
+   "name": "Derby Day, III (Away)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 3,
+   "venue": "away",
+   "win": 39,
+   "draw": 30,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "grudge_match_iii_away",
+   "name": "Grudge Match, III (Away)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 3,
+   "venue": "away",
+   "win": 40,
+   "draw": 29,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "low_block_iii_away",
+   "name": "Low Block, III (Away)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 3,
+   "venue": "away",
+   "win": 38,
+   "draw": 24,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "counter_attack_iii_away",
+   "name": "Counter-Attack, III (Away)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 3,
+   "venue": "away",
+   "win": 36,
+   "draw": 28,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "possession_iii_away",
+   "name": "Possession, III (Away)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 3,
+   "venue": "away",
+   "win": 36,
+   "draw": 28,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "geigen_press_iii_away",
+   "name": "Geigen-Press, III (Away)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 3,
+   "venue": "away",
+   "win": 35,
+   "draw": 29,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "dark_arts_iii_away",
+   "name": "Dark Arts, III (Away)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 3,
+   "venue": "away",
+   "win": 37,
+   "draw": 27,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 3
+  },
+  {
+   "id": "derby_day_iv_away",
+   "name": "Derby Day, IV (Away)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 4,
+   "venue": "away",
+   "win": 47,
+   "draw": 36,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "grudge_match_iv_away",
+   "name": "Grudge Match, IV (Away)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 4,
+   "venue": "away",
+   "win": 48,
+   "draw": 35,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "low_block_iv_away",
+   "name": "Low Block, IV (Away)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 4,
+   "venue": "away",
+   "win": 46,
+   "draw": 28,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "counter_attack_iv_away",
+   "name": "Counter-Attack, IV (Away)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 4,
+   "venue": "away",
+   "win": 44,
+   "draw": 34,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "possession_iv_away",
+   "name": "Possession, IV (Away)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 4,
+   "venue": "away",
+   "win": 44,
+   "draw": 34,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "geigen_press_iv_away",
+   "name": "Geigen-Press, IV (Away)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 4,
+   "venue": "away",
+   "win": 43,
+   "draw": 35,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "dark_arts_iv_away",
+   "name": "Dark Arts, IV (Away)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 4,
+   "venue": "away",
+   "win": 45,
+   "draw": 33,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 2
+  },
+  {
+   "id": "derby_day_v_away",
+   "name": "Derby Day, V (Away)",
+   "type": "derby_day",
+   "typeName": "Derby Day",
+   "tier": 5,
+   "venue": "away",
+   "win": 55,
+   "draw": 44,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "grudge_match_v_away",
+   "name": "Grudge Match, V (Away)",
+   "type": "grudge_match",
+   "typeName": "Grudge Match",
+   "tier": 5,
+   "venue": "away",
+   "win": 56,
+   "draw": 43,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "low_block_v_away",
+   "name": "Low Block, V (Away)",
+   "type": "low_block",
+   "typeName": "Low Block",
+   "tier": 5,
+   "venue": "away",
+   "win": 54,
+   "draw": 36,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "counter_attack_v_away",
+   "name": "Counter-Attack, V (Away)",
+   "type": "counter_attack",
+   "typeName": "Counter-Attack",
+   "tier": 5,
+   "venue": "away",
+   "win": 52,
+   "draw": 42,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "possession_v_away",
+   "name": "Possession, V (Away)",
+   "type": "possession",
+   "typeName": "Possession",
+   "tier": 5,
+   "venue": "away",
+   "win": 52,
+   "draw": 42,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "geigen_press_v_away",
+   "name": "Geigen-Press, V (Away)",
+   "type": "geigen_press",
+   "typeName": "Geigen-Press",
+   "tier": 5,
+   "venue": "away",
+   "win": 51,
+   "draw": 43,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  },
+  {
+   "id": "dark_arts_v_away",
+   "name": "Dark Arts, V (Away)",
+   "type": "dark_arts",
+   "typeName": "Dark Arts",
+   "tier": 5,
+   "venue": "away",
+   "win": 53,
+   "draw": 41,
+   "rule": "",
+   "flavour": "-1D6 to Matchday score.",
+   "count": 1
+  }
+ ],
+ "prestige": [
+  {
+   "id": "clutch_moment",
+   "name": "Clutch Moment",
+   "timing": "After a Matchday",
+   "text": "You may turn a Draw into a Win, or a Loss into a Draw.",
+   "count": 1
+  },
+  {
+   "id": "o_a_r_orb_assistant_referee",
+   "name": "O.A.R (Orb Assistant Referee)",
+   "timing": "During a Matchday",
+   "text": "Re-roll up to 2 D6 rolls of your choice, taking the new result whether it is higher than before or not. You may alternatively use this card to force another Manager to do the same. In either case, you select which D6’s are re-rolled.",
+   "count": 1
+  },
+  {
+   "id": "motivational_speech",
+   "name": "Motivational Speech",
+   "timing": "During a Matchday",
+   "text": "Choose one Player; you may re-roll all of their rolls, taking the higher of the two results for each.",
+   "count": 1
+  },
+  {
+   "id": "legendary_mentor",
+   "name": "Legendary Mentor",
+   "timing": "During your Guild Management Phase",
+   "text": "Choose one Player and attach the Legendary Mentor card to them. That Player permanently gains a bonus 1D6 on Matchdays. Discarded if another card is attached to the same Player.",
+   "count": 1
+  },
+  {
+   "id": "expert_analysis",
+   "name": "Expert Analysis",
+   "timing": "Immediately after a Matchday Card is drawn",
+   "text": "Reduce or Increase the Difficulty Ratings of a Matchday Card by 2D6.",
+   "count": 1
+  },
+  {
+   "id": "peg_leg",
+   "name": "Peg Leg",
+   "timing": "During a Matchday",
+   "text": "When a player is injured during a Matchday, you may use the Peg Leg card to prevent the injury. If it is a Critical Injury, you must still set the Player aside for that Matchday; however, the Player is not discarded.",
+   "count": 1
+  },
+  {
+   "id": "rescheduling",
+   "name": "Rescheduling",
+   "timing": "Immediately after a Matchday Card is drawn",
+   "text": "Discard the current Matchday Card and draw a new one.",
+   "count": 1
+  },
+  {
+   "id": "man_marking",
+   "name": "Man-Marking",
+   "timing": "During a Matchday",
+   "text": "Force one Player to reroll all of their rolls on a Matchday, taking the lower of the two results for each.",
+   "count": 1
+  },
+  {
+   "id": "crunching_tackles",
+   "name": "Crunching Tackles",
+   "timing": "During a Matchday",
+   "text": "For one Matchday, increase the Injury and Critical Injury scores of all Players fielded by a Manager by 1.",
+   "count": 1
+  },
+  {
+   "id": "disciplinary_issue",
+   "name": "Disciplinary Issue",
+   "timing": "During a Matchday",
+   "text": "Select one fielded Player; they are immediately withdrawn from the Matchday. The affected Manager may replace the Player with another from their hand.",
+   "count": 1
+  },
+  {
+   "id": "victory_point",
+   "name": "Victory Point",
+   "timing": "During your Guild Management Phase",
+   "text": "You gain 1 Victory Point.",
+   "count": 1
+  },
+  {
+   "id": "greener_grass",
+   "name": "Greener Grass",
+   "timing": "During your Guild Management Phase",
+   "text": "Steal another Manager’s Scouting Network. This card may not be used against Academies. if used against a Scouting Network on a Tile where you already have one built, the two combine into an Academy.",
+   "count": 1
+  },
+  {
+   "id": "league_audit",
+   "name": "League Audit",
+   "timing": "During your Guild Management Phase",
+   "text": "Every Manager with 8 or more resource cards must immediately discard half. Which cards they discard is up to them.",
+   "count": 1
+  },
+  {
+   "id": "financial_irregularities",
+   "name": "Financial Irregularities",
+   "timing": "During your Guild Management Phase",
+   "text": "One Manager of your choice must discard all of their Gold, to a maximum of 3.",
+   "count": 1
+  },
+  {
+   "id": "points_deduction",
+   "name": "Points Deduction",
+   "timing": "During your Guild Management Phase",
+   "text": "One Manager of your choice loses 2 League Points.",
+   "count": 1
+  },
+  {
+   "id": "recession",
+   "name": "Recession",
+   "timing": "During your Guild Management Phase",
+   "text": "Until the end of your next turn, no other Manager can draw Gold. Gold may still be crafted from other resources or exchanged with other players.",
+   "count": 1
+  },
+  {
+   "id": "dressing_room_scandal",
+   "name": "Dressing Room Scandal",
+   "timing": "During your Guild Management Phase",
+   "text": "One Manager of your choice must immediately discard all their Grit, up to 3.",
+   "count": 1
+  },
+  {
+   "id": "bandit_raid",
+   "name": "Bandit Raid",
+   "timing": "During your Guild Management Phase",
+   "text": "Choose one Scouting Network or Academy belonging to another Manager. If it is a Scouting Network, it is dismantled and removed from the board. If it is an Academy, it is downgraded to a Scouting Network.",
+   "count": 1
+  },
+  {
+   "id": "cost_cutting",
+   "name": "Cost-Cutting",
+   "timing": "During your Guild Management Phase",
+   "text": "One Manager of your choice must immediately discard all of their Staff, to a maximum of 3.",
+   "count": 1
+  },
+  {
+   "id": "dragon_attack",
+   "name": "Dragon Attack",
+   "timing": "During a Matchday",
+   "text": "One Manager of your choice must immediately discard the lowest-ranked Player that they have fielded. If the affected Manager has multiple fielded Players of the same ranking, they may choose which to discard.",
+   "count": 1
+  },
+  {
+   "id": "violent_mob",
+   "name": "Violent Mob",
+   "timing": "After a Matchday",
+   "text": "One Manager of your choice must discard whichever Player rolled the lowest score during that Matchday.",
+   "count": 1
+  },
+  {
+   "id": "hooliganism",
+   "name": "Hooliganism",
+   "timing": "During your Guild Management Phase",
+   "text": "One Manager of your choice must immediately discard all of their Fans, up to 3.",
+   "count": 1
+  },
+  {
+   "id": "local_tryouts",
+   "name": "Local Tryouts",
+   "timing": "During your Guild Management Phase",
+   "text": "Immediately draw four Players; select up to two of them, and add them to your hand. When using this Prestige Card, you may draw 4-Star Players even if you do not have an Academy.",
+   "count": 1
+  },
+  {
+   "id": "dark_ritual",
+   "name": "Dark Ritual",
+   "timing": "During your Guild Management Phase",
+   "text": "Select one Player from your hand and discard them. For each Star level of the discarded Player, draw two new Players; then, select one from the newly-drawn cards, and add them to your hand. When using this Prestige Card, you may draw 4-Star Players even if you do not have an Academy.",
+   "count": 1
+  },
+  {
+   "id": "underhanded_deal",
+   "name": "Underhanded Deal",
+   "timing": "During your Guild Management Phase",
+   "text": "Select one Player from another Manager’s hand; discarding 1 Gold per each Star Level of the selected card, you may steal that Player - removing them from the other Manager’s hand and adding them to yours.",
+   "count": 1
+  },
+  {
+   "id": "shoddy_pitch",
+   "name": "Shoddy Pitch",
+   "timing": "During a Matchday",
+   "text": "For the duration of the Matchday, any Player that rolls a 1 becomes Injured, regardless of their total score.",
+   "count": 1
+  },
+  {
+   "id": "victory_points",
+   "name": "Victory Points",
+   "timing": "During your Guild Management Phase",
+   "text": "Gain two Victory Points.",
+   "count": 1
+  }
+ ],
+ "investments": [
+  {
+   "id": "stock_portfolio",
+   "name": "Stock Portfolio",
+   "text": "Whenever another Manager draws an Investment Card, draw 1 Gold.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "stadium_upgrade",
+   "name": "Stadium Upgrade",
+   "text": "Whenever you draw resources from your Stadium, draw an additional Fan.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "community_programs",
+   "name": "Community Programs",
+   "text": "Whenever you draw Resources from your Stadium, draw an additional Grit.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "major_kit_deal",
+   "name": "Major Kit Deal",
+   "text": "Every time you win a Matchday, draw an additional Fan.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "major_shirt_sponsorship",
+   "name": "Major Shirt Sponsorship",
+   "text": "Every time you win a Matchday, draw an additional Gold.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "club_acquisition",
+   "name": "Club Acquisition",
+   "text": "Expand your capacity for Players to 7.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "hospitality_suites",
+   "name": "Hospitality Suites",
+   "text": "Whenever you draw Resources from your Stadium, draw an additional Gold.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "marketing_campaign",
+   "name": "Marketing Campaign",
+   "text": "Immediately draw 4 Fans.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "shareholder_buy_in",
+   "name": "Shareholder Buy-In",
+   "text": "Immediately draw 5 Gold.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "lawsuit",
+   "name": "Lawsuit",
+   "text": "One Manager of your choice must immediately discard up to 2 Gold and 2 Staff. Roll a D6; on a 3+, the discarded Gold are instead given to you.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "league_fines",
+   "name": "League Fines",
+   "text": "Choose up to three other Managers; each must immediately give you 1 Gold if they have any.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "training_ground",
+   "name": "Training Ground",
+   "text": "Once per Matchday, you may re-roll two D6 rolls.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "sports_medicine_centre",
+   "name": "Sports Medicine Centre",
+   "text": "Once per Matchday, reduce one Player’s Injury and Critical Injury Scores by 1.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "experienced_scouts",
+   "name": "Experienced Scouts",
+   "text": "When drawing a Player from a Scouting Network or Academy, draw two Players - keeping one and discarding the other.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "corporate_offices",
+   "name": "Corporate Offices",
+   "text": "Whenever you draw Resources from your Stadium, draw 1 additional Staff.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "facility_insurance",
+   "name": "Facility Insurance",
+   "text": "If one of your Scouting Networks or Academies is dismantled or stolen by another Manager, you may immediately build a facility of the same type on another eligible Location Tile.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "medical_insurance",
+   "name": "Medical Insurance",
+   "text": "When a Player becomes Critically Injured, you may play this card to instead return them to your hand. If the injury occurred during a Matchday, the Player’s rolls still do not count towards the Difficulty Ratings.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "financial_regulation",
+   "name": "Financial Regulation",
+   "text": "Immediately force another Manager to discard one active Investment Card of your choice.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "local_investment",
+   "name": "Local Investment",
+   "text": "Select one Location Tile, and increase or decrease its assigned number token by up to 2. The number may not be changed to 7.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "regional_partnership",
+   "name": "Regional Partnership",
+   "text": "Construct 1 Scouting Network on any Location Tile of your choosing, regardless of whether it is adjacent to your existing facilities.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "wage_balancing",
+   "name": "Wage Balancing",
+   "text": "For each Player in your hand when you play this Investment Card, draw 1 Gold.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "club_ambassadors",
+   "name": "Club Ambassadors",
+   "text": "When drawing Prestige Cards, you may draw two and select one to add to your hand; the other is discarded.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "mercenary_contract",
+   "name": "Mercenary Contract",
+   "text": "Before resolving a Matchday, you may set your current hand aside, and draw 7 Players - selecting 3 (With a maximum Star Rating of 3) for your Matchday squad. After the Matchday is resolved, these Players are discarded, and your previous squad is restored.",
+   "oneTime": true,
+   "count": 2
+  },
+  {
+   "id": "financial_advisors",
+   "name": "Financial Advisors",
+   "text": "When drawing Investment Cards, you may draw two and select one to add to your hand; the other is discarded.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "release_clause",
+   "name": "Release Clause",
+   "text": "The cost for purposely discarding Players is reduced by 1 Gold.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "fan_volunteering",
+   "name": "Fan Volunteering",
+   "text": "When crafting Scouting Networks or Academies, you may replace 1 Resource Card in the craft with 2 Fans.",
+   "oneTime": false,
+   "count": 2
+  },
+  {
+   "id": "squad_overhaul",
+   "name": "Squad Overhaul",
+   "text": "Immediately draw four Players of 1- or 2-Star Rating; from the newly drawn cards, you may select up to three to replace existing Players in your hand. The replaced and unused Players are discarded.",
+   "oneTime": true,
+   "count": 2
+  }
+ ]
+}
