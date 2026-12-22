@@ -12,6 +12,16 @@
   "routes": [{ "pattern": "guild.felipeharker.org", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,
+  // The page (online/client), built before each deploy and served without the
+  // container. Any address that is not a file answers with the page, as the
+  // server does; the Worker answers /ws and /health.
+  "build": { "command": "npm --prefix online ci --include=dev && npm --prefix online run build" },
+  "assets": {
+    "directory": "./online/client/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/ws", "/health"]
+  },
   // The settings made in Cloudflare's dashboard stay through a deploy.
   "keep_vars": true,
   "observability": { "enabled": true },

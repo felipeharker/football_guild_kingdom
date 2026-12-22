@@ -1,7 +1,9 @@
 // The Worker in front of Football Guild Kingdom on Cloudflare. The server runs
 // unchanged in a container (../Dockerfile). This starts it when it is asleep
-// and passes it every request and WebSocket. wrangler.jsonc, at the top of
-// the repository, sets it up.
+// and passes it the game's WebSocket. The page and its files come from
+// Cloudflare's own storage, so the bots that try every address on the Internet
+// don't wake the container. wrangler.jsonc, at the top of the repository, sets
+// it up.
 import { DurableObject } from 'cloudflare:workers';
 
 // The port the server listens on inside the container.
@@ -105,9 +107,15 @@ export class GuildKingdom extends DurableObject {
 }
 
 export default {
+  // Only /ws needs the server. /health is answered here: pages opened before
+  // 2026-12-22 ask for it every four minutes, which kept the container awake.
+  //
   // One container holds every game in memory, so every visitor reaches the
   // same one.
   fetch(request, env) {
-    return env.GAME.getByName('main').fetch(request);
+    const { pathname } = new URL(request.url);
+    if (pathname === '/ws') return env.GAME.getByName('main').fetch(request);
+    if (pathname === '/health') return Response.json({ ok: true });
+    return env.ASSETS.fetch(request);
   },
 };

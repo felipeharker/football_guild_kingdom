@@ -19,7 +19,7 @@ export function App() {
   useEffect(() => { if (g.online && !g.room && urlCode && localStorage.getItem(`fgk-token-${urlCode}`)) g.join(urlCode, ''); }, [g.online]);
   return (
     <>
-      {!g.online && <div className="banner">Connecting to the server… a sleeping free server can take up to a minute to wake.</div>}
+      {!g.online && <div className="banner">{g.paused ? 'Paused while you were away. Touch the page to carry on.' : 'Connecting to the server… it can take a few seconds to wake.'}</div>}
       {g.error && <div className="toast">{g.error}</div>}
       {!g.room ? <Home g={g} urlCode={urlCode} /> : !g.view ? <Lobby g={g} /> : <Table g={g} s={g.view} />}
     </>
