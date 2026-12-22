@@ -1,0 +1,32 @@
+// Football Guild Kingdom on Cloudflare: a Worker (online/cloudflare/worker.js)
+// in front of one container that runs the online game's server unchanged
+// (online/Dockerfile). Workers Builds deploys it from this repository's
+// online-mvp branch on every push: it runs `npx wrangler deploy`, which
+// builds the image and reads this file.
+{
+  "name": "football-guild-kingdom",
+  "main": "online/cloudflare/worker.js",
+  "compatibility_date": "2026-12-03",
+  // The settings made in Cloudflare's dashboard stay through a deploy.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  // The id of the deploy that is live, so the Worker can tell when the
+  // running container is from an older one.
+  "version_metadata": { "binding": "VERSION" },
+  "containers": [
+    {
+      "class_name": "GuildKingdom",
+      // The Worker starts and stops the container itself.
+      "scheduling_policy": "durable_object",
+      "images": {
+        "app": { "dockerfile": "./online/Dockerfile", "build_context": "./online" }
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "GAME", "class_name": "GuildKingdom" }]
+  },
+  "exports": {
+    "GuildKingdom": { "type": "durable-object", "storage": "sqlite" }
+  }
+}
