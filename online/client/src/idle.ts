@@ -4,7 +4,7 @@
  */
 const MINUTE = 60_000;
 export const HIDDEN_MS = 5 * MINUTE;
-export const STILL_MS = 30 * MINUTE;
+export const STILL_MS = 10 * MINUTE;
 /**
  * While a game is on, a page stays connected this long after its Manager last touched it. Without a database a game
  * lives only as long as the container runs, so letting go sooner would lose it.
