@@ -56,11 +56,11 @@ The game is at https://guild.felipeharker.org/. It runs on Cloudflare, in a cont
 | File | What it does |
 | --- | --- |
 | `Dockerfile` | The image: it runs `npm run build`, then keeps the built page and server and the packages the server needs, and starts `node dist/server.js`. |
-| `cloudflare/worker.js` | The Worker. It starts the container when a request arrives and it is asleep, waits for `/health`, and passes every request and WebSocket to it. There is one container, so everyone reaches the same games. |
-| `../wrangler.jsonc` | The Worker's name (`football-guild-kingdom`), the image to build and the container's set-up. |
+| `cloudflare/worker.js` | The Worker. It sends the page itself and passes `/ws`, the game, to the container, which it starts when it is asleep. There is one container, so everyone reaches the same games. |
+| `../wrangler.jsonc` | The Worker's name (`football-guild-kingdom`), the page's files, the image to build and the container's set-up. |
 
 - **Deploys.** Workers Builds, connected to this repository, runs `npx wrangler deploy` on every push to `online-mvp`: it builds the image and publishes the Worker. The first request after a deploy stops the container of the deploy before and starts the new one.
-- **Sleep.** The container stops after 15 minutes with no request and no open page, and starts again in a few seconds on the next visit. Its disk is empty at every start, so without `DATABASE_URL` a game lasts only while the container runs; an open page keeps it running.
+- **Sleep.** The container stops after 15 minutes with no connected page, and starts again in a few seconds on the next visit. A page nobody is using disconnects itself (`client/src/idle.ts`): after 5 minutes in the background or 30 minutes untouched, or 12 hours untouched while a game is on. It connects again when touched. Its disk is empty at every start, so without `DATABASE_URL` a game lasts only while the container runs; a page in a game keeps it running for up to 12 hours after its Manager last touched it.
 - **Settings.** `DATABASE_URL` and `BOT_DELAY` are made on the Worker in Cloudflare (Settings, Variables and Secrets), the database's address as a secret; the Worker hands them to the container when it starts.
 - **Cost.** The container is the smallest kind (`lite`: 1/16 vCPU, 256 MiB memory, 2 GB disk) and is billed only while it runs, on the account's Workers Paid plan ($5 a month, shared with Felipe's other server apps).
 
