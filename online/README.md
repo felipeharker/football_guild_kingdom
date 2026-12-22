@@ -51,4 +51,17 @@ The 1.8E rulebook leaves these open, so the engine picks one reading. Each is a 
 
 ## Hosting
 
-`render.yaml` at the top of the repo describes a Render web service. On the free plan the server sleeps after a quiet spell and takes up to a minute to wake. With `DATABASE_URL` set, sleeping and redeploys do not lose games.
+The game is at https://guild.felipeharker.org/. It runs on Cloudflare, in a container, with a small Worker in front of it:
+
+| File | What it does |
+| --- | --- |
+| `Dockerfile` | The image: it runs `npm run build`, then keeps the built page and server and the packages the server needs, and starts `node dist/server.js`. |
+| `cloudflare/worker.js` | The Worker. It starts the container when a request arrives and it is asleep, waits for `/health`, and passes every request and WebSocket to it. There is one container, so everyone reaches the same games. |
+| `../wrangler.jsonc` | The Worker's name (`football-guild-kingdom`), the image to build and the container's set-up. |
+
+- **Deploys.** Workers Builds, connected to this repository, runs `npx wrangler deploy` on every push to `online-mvp`: it builds the image and publishes the Worker. The first request after a deploy stops the container of the deploy before and starts the new one.
+- **Sleep.** The container stops after 15 minutes with no request and no open page, and starts again in a few seconds on the next visit. Its disk is empty at every start, so without `DATABASE_URL` a game lasts only while the container runs; an open page keeps it running.
+- **Settings.** `DATABASE_URL` and `BOT_DELAY` are made on the Worker in Cloudflare (Settings, Variables and Secrets), the database's address as a secret; the Worker hands them to the container when it starts.
+- **Cost.** The container is the smallest kind (`lite`: 1/16 vCPU, 256 MiB memory, 2 GB disk) and is billed only while it runs, on the account's Workers Paid plan ($5 a month, shared with Felipe's other server apps).
+
+Render served the game before Cloudflare, at football-guild-kingdom.onrender.com, and still does until its service is removed (`render.yaml` at the top of the repo describes that web service). `client/src/move.ts` sends a visit to the old address's front page on to the new address; a room's link stays at the old one, because a game is kept by the server it was started on. On the free plan the server sleeps after a quiet spell and takes up to a minute to wake. With `DATABASE_URL` set, sleeping and redeploys do not lose games.

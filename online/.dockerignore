@@ -1,0 +1,9 @@
+# Kept out of the image's build context (see Dockerfile).
+node_modules
+dist
+client/dist
+cloudflare
+test
+tools
+*.md
+.wrangler
