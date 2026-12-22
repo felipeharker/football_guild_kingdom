@@ -51,7 +51,7 @@ The 1.8E rulebook leaves these open, so the engine picks one reading. Each is a 
 
 ## Hosting
 
-The game runs on Cloudflare, in a container, with a small Worker in front of it:
+The game is at https://guild.felipeharker.org/. It runs on Cloudflare, in a container, with a small Worker in front of it:
 
 | File | What it does |
 | --- | --- |
@@ -64,4 +64,4 @@ The game runs on Cloudflare, in a container, with a small Worker in front of it:
 - **Settings.** `DATABASE_URL` and `BOT_DELAY` are made on the Worker in Cloudflare (Settings, Variables and Secrets), the database's address as a secret; the Worker hands them to the container when it starts.
 - **Cost.** The container is the smallest kind (`lite`: 1/16 vCPU, 256 MiB memory, 2 GB disk) and is billed only while it runs, on the account's Workers Paid plan ($5 a month, shared with Felipe's other server apps).
 
-Render served the game before Cloudflare, and still does until its service is removed. `render.yaml` at the top of the repo describes a Render web service. On the free plan the server sleeps after a quiet spell and takes up to a minute to wake. With `DATABASE_URL` set, sleeping and redeploys do not lose games.
+Render served the game before Cloudflare, at football-guild-kingdom.onrender.com, and still does until its service is removed (`render.yaml` at the top of the repo describes that web service). `client/src/move.ts` sends a visit to the old address's front page on to the new address; a room's link stays at the old one, because a game is kept by the server it was started on. On the free plan the server sleeps after a quiet spell and takes up to a minute to wake. With `DATABASE_URL` set, sleeping and redeploys do not lose games.

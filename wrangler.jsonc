@@ -7,6 +7,11 @@
   "name": "football-guild-kingdom",
   "main": "online/cloudflare/worker.js",
   "compatibility_date": "2026-12-03",
+  // The game's one address. The workers.dev address and the preview
+  // addresses are off.
+  "routes": [{ "pattern": "guild.felipeharker.org", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
   // The settings made in Cloudflare's dashboard stay through a deploy.
   "keep_vars": true,
   "observability": { "enabled": true },
